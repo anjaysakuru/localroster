@@ -12,6 +12,7 @@ A deal and brief generator built for local small businesses (restaurants, gyms, 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-0b1b33?logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-0b1b33?logo=tailwindcss)
 ![Client-side only](https://img.shields.io/badge/data-100%25%20in%20browser-10b981)
+![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-f59e0b)
 
 ![LocalRoster workspace](docs/screenshots/workspace.png)
 
@@ -30,6 +31,7 @@ A deal and brief generator built for local small businesses (restaurants, gyms, 
 - [Deployment](#deployment)
 - [Privacy](#privacy)
 - [Disclaimer](#disclaimer)
+- [Copyright & license](#copyright--license)
 
 ---
 
@@ -177,3 +179,17 @@ Any host that supports Next.js (Vercel, Netlify, etc.) will work.
 ## Disclaimer
 
 LocalRoster creates **templates and reminders, not legal advice.** NIL rules vary by state, conference and school. Always check the agreement against the athlete's school NIL policy, and talk to a lawyer for anything significant. Price suggestions are estimates only.
+
+---
+
+## Copyright & license
+
+**© 2026 Anjay Sakuru. All Rights Reserved.**
+
+LocalRoster, including its source code, design, written content, pricing model and documentation, is proprietary. This is **not** open-source software.
+
+You may not copy, modify, distribute, sell, or create derivative works from any part of this project without prior written permission from the copyright holder. Using the hosted app at [localroster-phi.vercel.app](https://localroster-phi.vercel.app) does not grant any rights to the code or design.
+
+"LocalRoster" is a name and mark of Anjay Sakuru and may not be used without permission.
+
+See [`LICENSE`](LICENSE) for the full terms. For permission requests, contact [@anjaysakuru](https://github.com/anjaysakuru).
