@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { buildModel, emptyDeal, sampleDeal, smsSummary, type Deal } from "@/lib/deal";
 import { STEPS, Wizard } from "@/components/Wizard";
+import { estimatePrice } from "@/lib/pricing";
 import { Preview, type PreviewTab } from "@/components/Preview";
 
 const STORAGE_KEY = "localroster:deal:v1";
@@ -51,6 +52,7 @@ export default function Home() {
   }, [toast]);
 
   const model = useMemo(() => buildModel(deal), [deal]);
+  const price = useMemo(() => estimatePrice(deal), [deal]);
   const set = useCallback(<K extends keyof Deal>(k: K, v: Deal[K]) => setDeal((d) => ({ ...d, [k]: v })), []);
 
   const loadSample = () => {
@@ -170,7 +172,7 @@ export default function Home() {
               <h2 className="mb-4 text-lg font-extrabold text-navy-900">
                 <span className="text-emerald-600">Step {step + 1}.</span> {STEPS[step]}
               </h2>
-              <Wizard deal={deal} model={model} step={step} set={set} />
+              <Wizard deal={deal} model={model} price={price} step={step} set={set} />
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-5 py-4 sm:px-6">
               <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="rounded-lg px-4 py-2 text-sm font-semibold text-navy-700 hover:bg-slate-100 disabled:invisible">

@@ -25,7 +25,9 @@ export interface Deal {
   city: string;
   ownerName: string;
   athleteName: string;
+  sportKey: string;
   sport: string;
+  position: string;
   school: string;
   athleteHandle: string;
   followers: string;
@@ -53,7 +55,9 @@ export const emptyDeal = (): Deal => ({
   city: "",
   ownerName: "",
   athleteName: "",
+  sportKey: "",
   sport: "",
+  position: "",
   school: "",
   athleteHandle: "",
   followers: "",
@@ -88,7 +92,9 @@ export const sampleDeal = (): Deal => ({
   city: "Austin, TX",
   ownerName: "Rosa Delgado",
   athleteName: "Maya Robinson",
-  sport: "Track & Field (400m)",
+  sportKey: "Track & Field",
+  sport: "",
+  position: "400m",
   school: "University of Texas at Austin",
   athleteHandle: "mayarunsatx",
   followers: "8400",
@@ -135,6 +141,13 @@ export const fmtDate = (iso: string) => {
   const d = new Date(+m[1], +m[2] - 1, +m[3]);
   return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 };
+
+export function sportLabel(d: Deal): string {
+  const base = d.sportKey && d.sportKey !== "Other" ? d.sportKey : d.sport.trim();
+  const pos = d.position.trim();
+  if (!base) return "";
+  return pos ? `${base} (${pos})` : base;
+}
 
 export interface Engagement {
   rate: number;
@@ -315,7 +328,7 @@ export function buildModel(d: Deal): DealModel {
     bizHandle,
     athleteHandle,
     school: d.school.trim() || "[School/Team]",
-    sport: d.sport.trim() || "[Sport]",
+    sport: sportLabel(d) || "[Sport]",
     city,
     category: d.category,
     deliverables,

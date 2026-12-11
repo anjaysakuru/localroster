@@ -2,12 +2,15 @@
 import { CATEGORIES, PAYMENT_TERMS, REPORTING_THRESHOLD, lastName, money, type Deal, type DealModel } from "@/lib/deal";
 import { CheckCard, Field, PrefixInput, Select, Stepper, TextInput, Toggle } from "./ui";
 import { EngagementBadge } from "./EngagementBadge";
+import { PriceRange, SportTierCard } from "./PriceRange";
+import { SPORT_NAMES, type PriceEstimate } from "@/lib/pricing";
 
 export const STEPS = ["Business & Athlete", "Campaign", "Pay & Dates", "Compliance"] as const;
 
 type Props = {
   deal: Deal;
   model: DealModel;
+  price: PriceEstimate | null;
   step: number;
   set: <K extends keyof Deal>(k: K, v: Deal[K]) => void;
 };
@@ -15,7 +18,7 @@ type Props = {
 const digits = (v: string) => v.replace(/[^0-9]/g, "");
 const decimal = (v: string) => v.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
 
-export function Wizard({ deal, model, step, set }: Props) {
+export function Wizard({ deal, model, price, step, set }: Props) {
   if (step === 0)
     return (
       <div className="space-y-6">
@@ -49,7 +52,15 @@ export function Wizard({ deal, model, step, set }: Props) {
               <PrefixInput prefix="@" value={deal.athleteHandle.replace(/^@+/, "")} onChange={(e) => set("athleteHandle", e.target.value)} placeholder="athletehandle" />
             </Field>
             <Field label="Sport">
-              <TextInput value={deal.sport} onChange={(e) => set("sport", e.target.value)} placeholder="e.g. Track & Field" />
+              <Select value={deal.sportKey} options={["", ...SPORT_NAMES]} labels={{ "": "Select sport…" }} onChange={(e) => set("sportKey", e.target.value)} />
+            </Field>
+            {deal.sportKey === "Other" && (
+              <Field label="Sport name">
+                <TextInput value={deal.sport} onChange={(e) => set("sport", e.target.value)} placeholder="e.g. Beach Volleyball" />
+              </Field>
+            )}
+            <Field label="Position / event (optional)">
+              <TextInput value={deal.position} onChange={(e) => set("position", e.target.value)} placeholder="e.g. Point Guard, 400m" />
             </Field>
             <Field label="School / Team">
               <TextInput value={deal.school} onChange={(e) => set("school", e.target.value)} placeholder="e.g. UT Austin" />
@@ -62,6 +73,7 @@ export function Wizard({ deal, model, step, set }: Props) {
             </Field>
           </div>
           <EngagementBadge e={model.engagement} />
+          {deal.sportKey && <SportTierCard est={price} />}
         </section>
       </div>
     );
@@ -105,6 +117,7 @@ export function Wizard({ deal, model, step, set }: Props) {
           )}
         </CheckCard>
         <CheckCard checked={deal.whitelisting.enabled} onChange={(v) => set("whitelisting", { enabled: v })} title="Whitelisting / paid local ad usage rights (30 days)" subtitle="Boost the athlete's post as a geo-targeted ad from their account." />
+        {price && <PriceRange est={price} compact />}
       </div>
     );
   }
@@ -112,6 +125,17 @@ export function Wizard({ deal, model, step, set }: Props) {
   if (step === 2)
     return (
       <div className="space-y-6">
+        <PriceRange
+          est={price}
+          onUseMid={
+            price
+              ? () => {
+                  const product = Math.min(Number(deal.product) || 0, price.mid);
+                  set("cash", String(price.mid - product));
+                }
+              : undefined
+          }
+        />
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="Cash payout">
             <PrefixInput prefix="$" inputMode="decimal" value={deal.cash} onChange={(e) => set("cash", decimal(e.target.value))} placeholder="450" />
